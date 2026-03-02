@@ -1,0 +1,34 @@
+# DutyKeeper.Core — только основной сервис (+ инфраструктура для разработки)
+services:
+  dutykeeper-core-api:
+    build:
+      context: ../src/DutyKeeper.Core
+      dockerfile: Dockerfile
+    ports:
+      - "5069:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dutykeeper
+      POSTGRES_PASSWORD: dutykeeper
+      POSTGRES_DB: dutykeeper_core
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_core_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - rabbitmq_core_data:/var/lib/rabbitmq
+
+volumes:
+  pg_core_data:
+  rabbitmq_core_data:

@@ -1,0 +1,6 @@
+@DutyKeeper.Core.API_HostAddress = http://localhost:5069
+
+GET {{DutyKeeper.Core.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

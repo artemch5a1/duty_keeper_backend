@@ -1,0 +1,34 @@
+# DutyKeeper.Identity — только сервис аутентификации (+ инфраструктура для разработки)
+services:
+  dutykeeper-identity-api:
+    build:
+      context: ../src/DutyKeeper.Identity
+      dockerfile: Dockerfile
+    ports:
+      - "5153:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dutykeeper
+      POSTGRES_PASSWORD: dutykeeper
+      POSTGRES_DB: dutykeeper_identity
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_identity_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  pg_identity_data:
+  rabbitmq_data:

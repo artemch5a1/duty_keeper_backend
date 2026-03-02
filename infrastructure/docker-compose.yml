@@ -1,0 +1,50 @@
+# DutyKeeper — вся система: оба API + PostgreSQL + RabbitMQ
+services:
+  dutykeeper-identity-api:
+    build:
+      context: ../src/DutyKeeper.Identity
+      dockerfile: Dockerfile
+    ports:
+      - "5153:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  dutykeeper-core-api:
+    build:
+      context: ../src/DutyKeeper.Core
+      dockerfile: Dockerfile
+    ports:
+      - "5069:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dutykeeper
+      POSTGRES_PASSWORD: dutykeeper
+      POSTGRES_DB: dutykeeper
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  pg_data:
+  rabbitmq_data:
