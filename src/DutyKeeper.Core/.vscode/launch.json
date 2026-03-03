@@ -4,12 +4,12 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-    
+        
         {
             "name": "C#: DutyKeeper.Core.API [https]",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/DutyKeeper.Core.API.csproj",
+            "projectPath": "${workspaceFolder}/DutyKeeper.Core.API/DutyKeeper.Core.API.csproj",
             "launchConfigurationId": "TargetFramework=;https"
         }
     ]

@@ -43,10 +43,10 @@
 
 ```bash
 # Identity API (порт 5153)
-dotnet run --project src/DutyKeeper.Identity/DutyKeeper.Identity.API.csproj
+dotnet run --project src/DutyKeeper.Identity/DutyKeeper.Identity.API/DutyKeeper.Identity.API.csproj
 
 # Core API (порт 5069) — в отдельном терминале
-dotnet run --project src/DutyKeeper.Core/DutyKeeper.Core.API.csproj
+dotnet run --project src/DutyKeeper.Core/DutyKeeper.Core.API/DutyKeeper.Core.API.csproj
 ```
 
 **Запуск через Docker Compose** (из папки `infrastructure/`):
@@ -74,21 +74,25 @@ docker compose up -d
 
 ## Структура проекта
 
+Папки `DutyKeeper.Identity` и `DutyKeeper.Core` — это **решения** (solution): в каждой лежит `.slnx` и проекты-модули. Структура задумана под Clean Architecture (позже добавятся Domain, Application, Infrastructure и т.д.).
+
 ```
 duty_keeper_backend/
 ├── src/
-│   ├── DutyKeeper.Identity/              # Сервис аутентификации
+│   ├── DutyKeeper.Identity/              # Решение: сервис аутентификации
 │   │   ├── DutyKeeper.Identity.slnx
-│   │   ├── DutyKeeper.Identity.API.csproj
-│   │   ├── Controllers/
-│   │   ├── Dockerfile
-│   │   └── ...
-│   └── DutyKeeper.Core/                   # Основной сервис (график дежурств)
+│   │   └── DutyKeeper.Identity.API/        # API-проект (точка входа)
+│   │       ├── DutyKeeper.Identity.API.csproj
+│   │       ├── Controllers/
+│   │       ├── Dockerfile
+│   │       └── ...
+│   └── DutyKeeper.Core/                    # Решение: основной сервис (график дежурств)
 │       ├── DutyKeeper.Core.slnx
-│       ├── DutyKeeper.Core.API.csproj
-│       ├── Controllers/
-│       ├── Dockerfile
-│       └── ...
+│       └── DutyKeeper.Core.API/           # API-проект (точка входа)
+│           ├── DutyKeeper.Core.API.csproj
+│           ├── Controllers/
+│           ├── Dockerfile
+│           └── ...
 ├── infrastructure/
 │   ├── docker-compose.yml           # Вся система
 │   ├── docker-compose.identity.yml  # Только Identity

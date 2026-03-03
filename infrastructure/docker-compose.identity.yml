@@ -2,7 +2,7 @@
 services:
   dutykeeper-identity-api:
     build:
-      context: ../src/DutyKeeper.Identity
+      context: ../src/DutyKeeper.Identity/DutyKeeper.Identity.API
       dockerfile: Dockerfile
     ports:
       - "5153:8080"

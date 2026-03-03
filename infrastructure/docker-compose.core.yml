@@ -2,7 +2,7 @@
 services:
   dutykeeper-core-api:
     build:
-      context: ../src/DutyKeeper.Core
+      context: ../src/DutyKeeper.Core/DutyKeeper.Core.API
       dockerfile: Dockerfile
     ports:
       - "5069:8080"
